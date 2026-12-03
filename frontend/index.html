@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthcare RAG Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark">H</div>
+      <h1>Healthcare RAG</h1>
+      <p class="auth-subtitle">Local clinical document intelligence</p>
+      <div class="auth-tabs">
+        <button id="login-tab" class="active" type="button">Sign in</button>
+        <button id="register-tab" type="button">Create account</button>
+      </div>
+      <form id="auth-form">
+        <label id="username-field" class="hidden">Username
+          <input id="username-input" type="text" autocomplete="username" minlength="2" />
+        </label>
+        <label>Email
+          <input id="email-input" type="email" autocomplete="email" required />
+        </label>
+        <label>Password
+          <input id="password-input" type="password" autocomplete="current-password" minlength="8" required />
+        </label>
+        <div id="auth-error" class="auth-error hidden"></div>
+        <button id="auth-submit" class="primary-button" type="submit">Sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="dashboard" class="dashboard hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">H</span><div><strong>Healthcare RAG</strong><small>Local workspace</small></div></div>
+      <button id="new-chat-btn" class="new-chat" type="button">+ New conversation</button>
+      <div class="sidebar-section">
+        <div class="section-heading"><span>Documents</span><span id="doc-count" class="count">0</span></div>
+        <div id="doc-list" class="doc-list"><p class="empty-state">No documents uploaded</p></div>
+      </div>
+      <div class="sidebar-footer">
+        <button id="reset-btn" class="text-button" type="button">Clear my documents</button>
+        <button id="logout-btn" class="text-button" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="chat-workspace">
+      <header class="chat-header">
+        <button id="menu-btn" class="icon-button" type="button" aria-label="Toggle sidebar">☰</button>
+        <div><strong>Clinical assistant</strong><span id="header-status" class="status-dot">Connecting</span></div>
+      </header>
+      <div id="chat-box" class="chat-box">
+        <div class="welcome">
+          <div class="brand-mark">H</div>
+          <h2>How can I help with your documents?</h2>
+          <p>Upload a PDF, DOCX, or TXT file, then ask a focused clinical question.</p>
+          <div class="suggestions">
+            <button type="button">What is the first-line treatment for Type 2 diabetes?</button>
+            <button type="button">What is the maximum daily dose of paracetamol?</button>
+            <button type="button">What are the contraindications to metformin?</button>
+          </div>
+          <div class="medical-warning">For information retrieval only. This assistant does not provide diagnosis or replace professional medical advice.</div>
+        </div>
+      </div>
+      <div class="composer">
+        <textarea id="question-input" rows="1" placeholder="Ask a question about your documents..."></textarea>
+        <button id="ask-btn" class="send-button" type="button" aria-label="Send" disabled>↑</button>
+      </div>
+    </main>
+
+    <aside class="details-panel">
+      <h3>Workspace status</h3>
+      <div class="status-card">
+        <div><span>Backend</span><strong id="backend-status">Checking...</strong></div>
+        <div><span>Ollama</span><strong id="ollama-status">Checking...</strong></div>
+        <div><span>LLM model</span><strong id="llm-model">—</strong></div>
+        <div><span>Embedding model</span><strong id="embedding-model">—</strong></div>
+        <div><span>Indexed chunks</span><strong id="chunk-count">0</strong></div>
+      </div>
+      <h3>Upload document</h3>
+      <label id="file-drop" class="file-drop">
+        <input id="file-input" type="file" accept=".pdf,.docx,.txt" />
+        <span class="upload-icon">↑</span>
+        <span id="file-label">Choose or drop a document</span>
+        <small>PDF, DOCX, TXT · 20 MB maximum</small>
+      </label>
+      <button id="upload-btn" class="secondary-button" type="button" disabled>Upload document</button>
+      <div id="upload-status" class="upload-status hidden"></div>
+    </aside>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
